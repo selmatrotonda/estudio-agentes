@@ -1,0 +1,19 @@
+# ── Secretos: tu clave de API vive aquí y NUNCA se sube ──
+.env
+
+# ── Datos privados: PDFs del campus y datos generados ──
+# (solo se sube el LEEME que explica cómo organizarlos)
+materiales/*
+!materiales/LEEME.md
+datos/
+
+# ── Python: ficheros que se generan solos ──
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# ── Sistema operativo / editores ──
+Thumbs.db
+.DS_Store
+.vscode/
