@@ -5,7 +5,15 @@
 # (solo se sube el LEEME que explica cómo organizarlos)
 materiales/*
 !materiales/LEEME.md
-datos/
+/datos/
+
+# ── Ficheros que se generan al ejecutar la demo ──
+ejemplo/datos/plan.json
+ejemplo/datos/plan.md
+ejemplo/datos/estado_agentes.json
+ejemplo/datos/gastos.jsonl
+ejemplo/datos/*/texto/
+ejemplo/datos/*/practicas/
 
 # ── Python: ficheros que se generan solos ──
 __pycache__/

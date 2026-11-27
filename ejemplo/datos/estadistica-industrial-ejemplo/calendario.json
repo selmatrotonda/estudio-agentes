@@ -1,0 +1,38 @@
+{
+  "asignatura": "Estadística Industrial (ejemplo)",
+  "profesor": null,
+  "evaluacion": "Dos tests online 20 % · Trabajo 30 % · Examen 50 %.",
+  "entregas": [
+    {
+      "id": "test-1",
+      "titulo": "Test 1 (temas 1 y 2)",
+      "tipo": "test",
+      "fecha": "2026-12-04",
+      "peso": "10 %",
+      "temas": [1, 2],
+      "horas_estimadas": 1,
+      "nota": null
+    },
+    {
+      "id": "trabajo",
+      "titulo": "Trabajo: control estadístico de un proceso",
+      "tipo": "entrega",
+      "fecha": "2027-01-11",
+      "peso": "30 %",
+      "temas": [3],
+      "horas_estimadas": 10,
+      "nota": null
+    },
+    {
+      "id": "examen",
+      "titulo": "Examen final",
+      "tipo": "examen",
+      "fecha": "2027-01-25",
+      "peso": "50 %",
+      "temas": [1, 2, 3],
+      "horas_estimadas": 8,
+      "nota": null
+    }
+  ],
+  "avisos": []
+}

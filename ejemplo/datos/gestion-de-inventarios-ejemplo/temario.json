@@ -1,0 +1,50 @@
+{
+  "asignatura": "Gestión de Inventarios (ejemplo)",
+  "temas": [
+    {
+      "numero": 1,
+      "titulo": "Introducción a la gestión de inventarios",
+      "resumen": "Qué es un inventario y por qué las empresas lo mantienen. Tipos de stock (materias primas, en curso, producto terminado) y costes asociados: adquisición, posesión y rotura. Indicadores básicos como la rotación y la cobertura.",
+      "conceptos_clave": ["tipos de stock", "coste de posesión", "coste de pedido", "coste de rotura", "rotación", "cobertura"],
+      "pagina_inicio": null,
+      "pagina_fin": null,
+      "horas_estudio_estimadas": 4
+    },
+    {
+      "numero": 2,
+      "titulo": "Clasificación ABC",
+      "resumen": "Método de Pareto aplicado a los artículos de un almacén según su valor de consumo anual. Cómo construir la curva ABC y qué política de control aplicar a cada clase.",
+      "conceptos_clave": ["principio de Pareto", "valor de consumo anual", "curva ABC", "clase A", "clase B", "clase C"],
+      "pagina_inicio": null,
+      "pagina_fin": null,
+      "horas_estudio_estimadas": 4
+    },
+    {
+      "numero": 3,
+      "titulo": "Modelo del lote económico (EOQ)",
+      "resumen": "Modelo de Wilson para calcular la cantidad óptima de pedido que minimiza el coste total. Hipótesis del modelo, fórmula, punto de pedido y análisis de sensibilidad.",
+      "conceptos_clave": ["EOQ", "fórmula de Wilson", "coste total", "punto de pedido", "plazo de entrega", "análisis de sensibilidad"],
+      "pagina_inicio": null,
+      "pagina_fin": null,
+      "horas_estudio_estimadas": 6
+    },
+    {
+      "numero": 4,
+      "titulo": "Stock de seguridad y demanda incierta",
+      "resumen": "Cómo protegerse frente a la variabilidad de la demanda y del plazo de entrega. Nivel de servicio, distribución normal y cálculo del stock de seguridad.",
+      "conceptos_clave": ["stock de seguridad", "nivel de servicio", "desviación típica de la demanda", "factor z", "punto de pedido con incertidumbre"],
+      "pagina_inicio": null,
+      "pagina_fin": null,
+      "horas_estudio_estimadas": 6
+    },
+    {
+      "numero": 5,
+      "titulo": "Sistemas de revisión continua y periódica",
+      "resumen": "Comparación entre el sistema (Q, R) de revisión continua y el sistema (T, S) de revisión periódica. Ventajas, inconvenientes y cuándo usar cada uno.",
+      "conceptos_clave": ["revisión continua", "revisión periódica", "sistema (Q,R)", "sistema (T,S)", "nivel máximo"],
+      "pagina_inicio": null,
+      "pagina_fin": null,
+      "horas_estudio_estimadas": 5
+    }
+  ]
+}

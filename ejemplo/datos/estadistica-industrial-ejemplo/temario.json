@@ -1,0 +1,32 @@
+{
+  "asignatura": "Estadística Industrial (ejemplo)",
+  "temas": [
+    {
+      "numero": 1,
+      "titulo": "Estadística descriptiva",
+      "resumen": "Medidas de posición y dispersión, histogramas y diagramas de caja para describir datos de producción.",
+      "conceptos_clave": ["media", "mediana", "desviación típica", "histograma", "diagrama de caja"],
+      "pagina_inicio": null,
+      "pagina_fin": null,
+      "horas_estudio_estimadas": 3
+    },
+    {
+      "numero": 2,
+      "titulo": "Distribuciones de probabilidad",
+      "resumen": "Distribuciones binomial, Poisson y normal, y su uso para modelar defectos y medidas de un proceso.",
+      "conceptos_clave": ["binomial", "Poisson", "normal", "tipificación", "probabilidad acumulada"],
+      "pagina_inicio": null,
+      "pagina_fin": null,
+      "horas_estudio_estimadas": 5
+    },
+    {
+      "numero": 3,
+      "titulo": "Control estadístico de procesos",
+      "resumen": "Gráficos de control por variables y por atributos, límites de control y capacidad del proceso.",
+      "conceptos_clave": ["gráfico X-R", "gráfico p", "límites de control", "Cp", "Cpk"],
+      "pagina_inicio": null,
+      "pagina_fin": null,
+      "horas_estudio_estimadas": 7
+    }
+  ]
+}

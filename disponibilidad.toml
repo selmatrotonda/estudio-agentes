@@ -1,0 +1,19 @@
+# Tus horas de estudio. El Planificador reparte el trabajo dentro de estas horas.
+# Cámbialas cuando quieras: el plan se recalcula cada vez.
+
+[horas]
+lunes = 2.5
+martes = 2.5
+miercoles = 2.5
+jueves = 2.5
+viernes = 2
+sabado = 4
+domingo = 2
+
+[opciones]
+# Máximo de horas seguidas con la misma tarea en un día (para no saturarte)
+bloque_maximo_horas = 1.5
+# Terminar las entregas este número de días antes de la fecha límite
+margen_dias_entrega = 1
+# Días en los que no quieres estudiar (AAAA-MM-DD)
+dias_libres = ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"]

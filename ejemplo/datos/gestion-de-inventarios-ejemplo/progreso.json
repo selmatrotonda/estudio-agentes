@@ -1,0 +1,11 @@
+{
+  "estudiados": [1],
+  "lagunas": [
+    {
+      "tema": 1,
+      "concepto": "Coste de posesión",
+      "que_repasar": "Diferencia entre coste de posesión y coste de pedido, con un ejemplo numérico."
+    }
+  ],
+  "entregadas": []
+}
