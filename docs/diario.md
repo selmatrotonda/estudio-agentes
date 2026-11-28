@@ -63,3 +63,38 @@ Qué hemos hecho en cada fase, por qué, y cómo explicarlo en una entrevista.
 
 ### Cómo explicarlo en una entrevista
 > "Diseñé un sistema multiagente en el que cada agente tiene un papel acotado y recibe solo la información que necesita. La coordinación la hace código determinista, no la IA, y la planificación es un algoritmo EDF con restricciones de capacidad, porque es un problema clásico de mi carrera. Uso salidas estructuradas para que las respuestas del modelo sean datos validados, centralizo las llamadas a la API para controlar errores y costes, y tengo pruebas automáticas, incluida una que garantiza que el agente de práctica nunca ve las actividades evaluables."
+
+---
+
+## Fase 6 — La oficina en pixel art (28/11/2026)
+
+### Qué hicimos
+- Un servidor web local (`oficina.py`) con la librería estándar de Python: no hubo que instalar nada.
+- Una página (`web/`) que cada 2 segundos pregunta al servidor qué hace cada agente y lo dibuja en un lienzo de 320×180 píxeles ampliado sin suavizar.
+- Un modo demo con un guion que repite una jornada (Campus lee → Planificador planifica → Profe prepara → Alumno resuelve → Profe corrige → Planificador añade repasos).
+- 5 pruebas nuevas (32 en total), incluida una que arranca el servidor de verdad y le hace peticiones.
+
+### Cómo funciona
+```
+agente ──(estado.marcar)──► datos/estado_agentes.json
+                                     │
+navegador ──cada 2 s──► /api/estado ─┘  (+ "hoy toca" y entregas)
+    │
+    └─► lienzo pixel art: cada personaje cambia de animación según su estado
+```
+
+### Conceptos clave
+- **Servidor HTTP:** un programa que espera peticiones del navegador y responde. `/api/estado` devuelve JSON; el resto de rutas devuelven los ficheros de la página.
+- **API:** una "ventanilla" con un formato acordado. La página no lee los ficheros directamente: pregunta a la API, y así el servidor decide qué enseñar.
+- **Sondeo (polling):** la página pregunta cada 2 segundos si algo ha cambiado. Es lo más sencillo; la alternativa sería que el servidor avisara (WebSockets), pero aquí no hace falta.
+- **Canvas y pixel art:** se dibuja en una cuadrícula pequeña (320×180) con rectángulos de colores, y CSS (`image-rendering: pixelated`) la amplía sin difuminar.
+- **Separar lógica y presentación:** la oficina no sabe planificar. Reutiliza las funciones del Planificador para calcular "hoy toca" y solo se encarga de enseñarlo.
+
+### Decisiones y por qué
+- **¿Por qué sin librerías (ni FastAPI ni motores de juego)?** Para una sola ruta de API y cuatro personajes, la librería estándar basta y hay menos piezas que mantener o explicar.
+- **¿Por qué dibujar el arte con código?** No hay problemas de licencias con imágenes de terceros, pesa casi nada y cada estado se anima cambiando dos o tres rectángulos.
+- **¿Por qué escucha solo en 127.0.0.1?** Para que nadie más de la red (por ejemplo, en una wifi pública) pueda ver tus entregas.
+- **Accesibilidad:** el texto de los estados está también fuera del dibujo (en las fichas), y si el sistema pide reducir el movimiento, las animaciones casi se detienen.
+
+### Cómo explicarlo en una entrevista
+> "Cada agente publica su estado en un fichero compartido, y una interfaz web lo consulta por una pequeña API y lo representa como una oficina en pixel art. Es observabilidad del sistema multiagente presentada de forma visual: de un vistazo ves quién trabaja, en qué, y cuál es tu plan del día."

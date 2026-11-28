@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oficina de estudio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="oficina.css">
+</head>
+<body>
+  <header class="barra">
+    <div>
+      <h1>Oficina de estudio</h1>
+      <p class="sub" id="fecha">Cuatro agentes organizando tu semestre</p>
+    </div>
+    <div class="barra-derecha">
+      <span id="sello-demo" class="sello" hidden>Modo demo</span>
+      <time id="reloj" class="reloj"></time>
+    </div>
+  </header>
+
+  <main class="rejilla">
+    <section class="escena" aria-label="La oficina con los cuatro agentes">
+      <div class="marco">
+        <canvas id="lienzo" width="320" height="180" role="img"
+                aria-label="Oficina en pixel art con cuatro mesas: Campus, Planificador, Alumno y Profe"></canvas>
+        <div id="bocadillos" aria-hidden="true"></div>
+      </div>
+      <ul id="fichas" class="fichas" aria-live="polite"></ul>
+    </section>
+
+    <aside class="panel">
+      <section>
+        <h2>Hoy toca</h2>
+        <ul id="hoy" class="lista"></ul>
+      </section>
+      <section>
+        <h2>Próximas entregas</h2>
+        <ul id="entregas" class="lista"></ul>
+      </section>
+      <section id="bloque-avisos" hidden>
+        <h2>Avisos</h2>
+        <ul id="avisos" class="lista avisos"></ul>
+      </section>
+      <p class="gasto">Gastado en la API: <strong id="gasto">0,00 $</strong></p>
+    </aside>
+  </main>
+
+  <p id="error" class="error" role="alert" hidden>
+    Sin conexión con la oficina. Comprueba que la terminal con <code>uv run estudio oficina</code> sigue abierta.
+  </p>
+
+  <script src="oficina.js"></script>
+</body>
+</html>

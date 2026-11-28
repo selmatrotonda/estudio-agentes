@@ -2,7 +2,9 @@
 
 > 🇪🇸 [Español](#-español) · 🇬🇧 [English](#-english)
 
-> 🚧 **Estado / Status:** los cuatro agentes están programados y probados con pruebas automáticas; falta la primera ejecución con la API real y la oficina visual. · All four agents are implemented and covered by automated tests; first run against the real API and the visual office are pending.
+> 🚧 **Estado / Status:** los cuatro agentes y la oficina visual están programados y cubiertos por pruebas automáticas; falta la primera ejecución con la API real. · All four agents and the visual office are implemented and covered by automated tests; the first run against the real API is pending.
+
+![La oficina pixel art: cuatro agentes en sus mesas, el plan de hoy y las próximas entregas](docs/oficina.jpg)
 
 ---
 
@@ -88,6 +90,17 @@ uv run estudio practicar sistemas 1 --yo   # igual, pero respondes tú
 uv run estudio gastos                      # cuánto llevas gastado en la API
 ```
 
+### La oficina
+
+```bash
+uv run estudio oficina                                              # con tus datos
+uv run estudio --datos ejemplo/datos --hoy 2026-12-01 oficina --demo  # demo: los agentes simulan una jornada
+```
+
+Se abre en el navegador (`http://localhost:8000`). Cada agente es un personaje en su mesa y cambia según lo que hace: Campus lee con un libro sacado de la estantería, el Planificador rellena el calendario de la pared, el Alumno escribe con lápiz, el Profe corrige en rojo… y cuando descansan, café y zetas. El flexo de quien trabaja se enciende, la ventana muestra el cielo según la hora real y el reloj de la pared marca la hora de verdad. Al lado: qué toca hoy y las próximas entregas.
+
+Funciona con un pequeño servidor de la librería estándar de Python que lee `datos/estado_agentes.json`, donde cada agente apunta lo que está haciendo. El arte está dibujado con código, píxel a píxel (sin imágenes externas), y el suelo de azulejos es un guiño a Valencia.
+
 Pruebas automáticas: `uv run pytest`
 
 ### Tecnología
@@ -105,8 +118,8 @@ Pruebas automáticas: `uv run pytest`
 - [x] Fase 3 — Agente Alumno
 - [x] Fase 4 — Agente Profe y ciclo de repaso
 - [ ] Fase 5 — Primera ejecución con mis asignaturas reales, ajuste de instrucciones y costes
-- [ ] Fase 6 — Oficina visual en pixel art (ya se guarda el estado de cada agente en `datos/estado_agentes.json`)
-- [ ] Fase 7 — Demo y documentación final
+- [x] Fase 6 — Oficina visual en pixel art
+- [ ] Fase 7 — Demo grabada (GIF) y documentación final
 
 ---
 
@@ -180,6 +193,14 @@ uv run estudio --datos ejemplo/datos --hoy 2026-12-01 plan
 
 See the Spanish section above for the full list of commands. Run the tests with `uv run pytest`.
 
+### The office
+
+```bash
+uv run estudio --datos ejemplo/datos --hoy 2026-12-01 oficina --demo
+```
+
+Opens a pixel-art office in the browser where each agent is a character at its desk whose animation follows what it is doing (reading, planning, solving exercises, grading, resting). The working agent's desk lamp switches on, the window shows the sky for the real time of day and the wall clock shows the actual time. A side panel lists today's study blocks and upcoming deadlines. It is served by a tiny standard-library Python server that reads `datos/estado_agentes.json`; all the art is drawn in code, pixel by pixel.
+
 ### Tech stack
 
 - **Python 3.13** + the official **Anthropic SDK** (Claude Opus 5.5 by default, configurable).
@@ -195,5 +216,5 @@ See the Spanish section above for the full list of commands. Run the tests with 
 - [x] Phase 3 — Student agent
 - [x] Phase 4 — Teacher agent and review loop
 - [ ] Phase 5 — First run with my real courses, prompt and cost tuning
-- [ ] Phase 6 — Pixel-art visual office (each agent's state is already saved in `datos/estado_agentes.json`)
-- [ ] Phase 7 — Demo and final documentation
+- [x] Phase 6 — Pixel-art visual office
+- [ ] Phase 7 — Recorded demo (GIF) and final documentation

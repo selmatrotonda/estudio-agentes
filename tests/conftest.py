@@ -52,6 +52,7 @@ def rutas(tmp_path) -> Rutas:
 @pytest.fixture
 def rutas_ejemplo(tmp_path) -> Rutas:
     """Copia de los datos de ejemplo, para poder modificarlos sin tocar el repositorio."""
-    shutil.copytree(RAIZ / "ejemplo" / "datos", tmp_path / "datos")
+    shutil.copytree(RAIZ / "ejemplo" / "datos", tmp_path / "datos",  # sin los ficheros que genera la demo
+                    ignore=shutil.ignore_patterns("plan.*", "estado_agentes.json", "gastos.jsonl", "texto", "practicas"))
     return Rutas(materiales=tmp_path / "materiales", datos=tmp_path / "datos",
                  disponibilidad=RAIZ / "disponibilidad.toml")

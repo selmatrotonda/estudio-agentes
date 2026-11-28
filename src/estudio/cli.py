@@ -9,6 +9,7 @@ Sin gastar nada (no llaman a la IA):
     plan [--dias 7]            plan de estudio de los próximos días
     hoy                        qué toca hoy
     gastos                     cuánto has gastado en la API
+    oficina [--demo]           abre la oficina pixel art en el navegador
 
 Con IA (gastan tokens):
     campus ASIG                el Agente Campus lee los PDFs de la asignatura
@@ -198,6 +199,12 @@ def cmd_practicar(args, rutas: Rutas) -> None:
             print(f"  - {l.concepto}: {l.que_repasar}")
 
 
+def cmd_oficina(args, rutas: Rutas) -> None:
+    from .oficina import servir
+
+    servir(rutas, puerto=args.puerto, demo=args.demo, hoy=args.hoy, abrir=not args.no_abrir)
+
+
 def cmd_gastos(args, rutas: Rutas) -> None:
     r = resumen_gastos(rutas.datos / "gastos.jsonl")
     print(f"Llamadas a la API: {r['llamadas']}  ·  Total: {r['total_usd']:.2f} $")
@@ -232,6 +239,10 @@ def crear_parser() -> argparse.ArgumentParser:
     s.add_argument("--cuantos", type=int, default=5); s.add_argument("--yo", action="store_true", help="respondes tú")
     s.set_defaults(func=cmd_practicar)
     sub.add_parser("gastos").set_defaults(func=cmd_gastos)
+    s = sub.add_parser("oficina"); s.add_argument("--puerto", type=int, default=8000)
+    s.add_argument("--demo", action="store_true", help="los agentes simulan una jornada (no gasta tokens)")
+    s.add_argument("--no-abrir", action="store_true", help="no abrir el navegador automáticamente")
+    s.set_defaults(func=cmd_oficina)
     return p
 
 
